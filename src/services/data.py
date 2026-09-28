@@ -28,6 +28,7 @@ class DailyRecord:
     day: int
     month: int
     labor_cost: float
+    personnel_by_hour: tuple[float, ...]
 
     @property
     def p_day(self) -> float:
@@ -125,6 +126,7 @@ def build_daily_records(raw_path: Path) -> tuple[list[DailyRecord], dict[str, An
                 day=int(first["d"]),
                 month=int(first["m"]),
                 labor_cost=_as_float(first["인건비"]),
+                personnel_by_hour=tuple(_as_float(row["공장인원"]) if row["공장인원"].strip() else 0.0 for row in ordered_rows),
             )
         )
     records.sort(key=lambda record: record.date)

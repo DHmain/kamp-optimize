@@ -7,3 +7,5 @@
 - 각 스킬은 각각 데이터 감사, 시간 가용성 및 누수 판정, 시간순 fold 평가, 재현성 보고 역할을 지원한다.
 - `skill-validator` 절차로 경로, 케밥 표기 이름, YAML 앞부분, 한국어 본문, 빈 본문·임시 문구, 기본·확장 한자 범위, 생성 근거 문서 요구 반영을 검사했고 네 스킬 모두 통과했다.
 - 제한사항: ERP 생산계획 등록 시각과 기상 예보 발행 시각은 제공 자료로 확인되지 않았으므로 스킬에도 `검증 필요` 조건으로 남겼다.
+- 현재 실험 구현 상태를 `reports/current_status.md`에 기록했다. 데이터 감사와 day-ahead walk-forward 코드, 로컬 `.venv` 및 의존성 설치는 완료했으나, 컴파일·감사 재실행과 전체 모델 학습은 사용자 중단으로 아직 완료되지 않았다.
+- 미생성 산출물: `reports/feature_availability.md`, `reports/experiment_design.md`, fold별 지표·모델 비교·누수 ablation·최종 요약, fold manifest. 성능 또는 배포 가능성에 대한 결론은 기록하지 않았다.

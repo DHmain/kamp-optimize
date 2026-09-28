@@ -5,7 +5,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from services.data import audit_raw_csv, find_raw_csv, render_data_validation_report
+from services.data import audit_raw_csv, build_daily_records, find_raw_csv, render_data_validation_report
+from services.experiment import run_experiment
 
 
 def main() -> None:
@@ -24,7 +25,9 @@ def main() -> None:
     print(f"데이터 감사 보고서 작성: {report_path}")
     if args.audit_only:
         return
-    raise SystemExit("모델 실험 실행은 의존성 설치 후 구현됩니다. --audit-only를 사용하세요.")
+    records, cleaning = build_daily_records(find_raw_csv(root))
+    run_experiment(records, cleaning, root)
+    print("walk-forward 실험 완료: reports/와 artifacts/configs/fold_manifest.json을 확인하세요.")
 
 
 if __name__ == "__main__":
