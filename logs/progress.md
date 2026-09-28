@@ -1,0 +1,9 @@
+# 진행 현황
+
+## 2026-09-29
+
+- Codex 협업을 위한 프로젝트 기본 구조를 초기화했다.
+- `ML_EXPERIMENT_AGENT_ARCHITECTURE.md`의 스킬 설계에 따라 `data-audit`, `temporal-leakage-review`, `walk-forward-evaluation`, `experiment-reporting`을 `.agents/skills/`에 추가했다.
+- 각 스킬은 각각 데이터 감사, 시간 가용성 및 누수 판정, 시간순 fold 평가, 재현성 보고 역할을 지원한다.
+- `skill-validator` 절차로 경로, 케밥 표기 이름, YAML 앞부분, 한국어 본문, 빈 본문·임시 문구, 기본·확장 한자 범위, 생성 근거 문서 요구 반영을 검사했고 네 스킬 모두 통과했다.
+- 제한사항: ERP 생산계획 등록 시각과 기상 예보 발행 시각은 제공 자료로 확인되지 않았으므로 스킬에도 `검증 필요` 조건으로 남겼다.
