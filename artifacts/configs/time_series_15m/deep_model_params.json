@@ -1,0 +1,11 @@
+{
+  "seed": 20260929,
+  "epochs": 3,
+  "batch_size": 512,
+  "normalization": "fold_train_mean_std",
+  "models": [
+    "lstm",
+    "n_beats",
+    "temporal_fusion_transformer"
+  ]
+}

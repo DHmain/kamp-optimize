@@ -1,0 +1,20 @@
+{
+  "experiment_name": "time_series_15m",
+  "input_steps": 96,
+  "horizon_steps": 1,
+  "stride_steps": 1,
+  "splitter": "expanding-window",
+  "seed": 20260929,
+  "allowed_features": [
+    "past_load",
+    "calendar",
+    "tariff"
+  ],
+  "excluded_features": [
+    "personnel",
+    "future_load",
+    "unverified_production",
+    "observed_weather"
+  ],
+  "folds": 4
+}

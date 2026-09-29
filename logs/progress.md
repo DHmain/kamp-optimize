@@ -2,6 +2,20 @@
 
 ## 2026-09-29
 
+- time_series_15m Phase 5 완료: CPU PyTorch로 동일 4 fold에서 LSTM·N-BEATS·TFT를 실행했다. 평균 MAE는 22.5069, 11.1957, 10.7934이며, 고정 3 epoch·early stopping 미적용의 제한으로 조건부 해석한다.
+
+- time_series_15m Phase 4 완료: 기존 산출물을 재실행하지 않고 검증했다. 16개 모델·fold 지표와 51,072개 예측은 완결됐고 지표 재계산도 일치했다. S0-rolling 1-step 가중 MAE는 RF 4.3585, HGB 5.4398, 전주 20.4743, 전일 38.9857이다.
+- `experiment-evaluation-agent` 판정은 통과다. 이 결과는 단일 S0-rolling 1-step 계약에 한정되며, 다음 Phase에서 딥러닝 모델을 동일 fold로 비교한다.
+
+- time_series_15m Phase 3 완료: 96→1 S0-rolling을 11,424개 초기 학습 window와 3,192개씩 4개 expanding 검증 fold로 고정했다. 총 12,768개가 out-of-fold 검증에 배정됐다.
+- `experiment-evaluation-agent` 판정은 통과다. 모델 성능은 아직 없으며 Phase 4부터 동일 manifest에서 기준선·RF·HGB를 비교한다.
+
+- time_series_15m Phase 2 완료: S0-rolling은 과거 전력·달력·시간대·사전 확정 요금만 승인했다. 공장인원, 미래 전력·파생값, 미확인 생산량, 실측 날씨는 차단 또는 보류했다.
+- `experiment-evaluation-agent` 판정은 통과다. Phase 3에서 동일 S0 계약의 fold와 train-only 변환 경계를 설계한다.
+
+- time_series_15m Phase 1 완료: 원본 해시·스키마를 재확인하고 255일·24,480 슬롯을 canonical 시계열로 고정했다. 시간 이상 일자 2개에 따른 2개 단절을 가로지르는 96→1 window 192개를 제외해 24,192개를 유지했다.
+- `experiment-evaluation-agent` 판정은 통과다. 데이터 계약은 유효하나 feature 가용성, fold, 모델 성능은 아직 결론내리지 않았다.
+
 - `time_series_15m`의 7개 phase 계획을 `phase/time_series_15m_phase1.md`부터 `time_series_15m_phase7.md`에 작성했다. 계획 단계만 완료했으며 Phase 1 데이터 감사와 모델 실행은 아직 시작하지 않았다.
 - 각 phase는 `phase-execute-check` 선행 판정, phase 보고, `experiment-evaluation-agent`의 진행도·방법·결과 의미·대안 평가를 요구한다.
 

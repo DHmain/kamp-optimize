@@ -1,0 +1,20 @@
+{
+  "experiment": "time_series_15m",
+  "raw_path": "C:/Users/SSAFY/Desktop/kamp-optimize/data/raw/okm_augumented_2021.csv",
+  "sha256": "8f7af2e49366c93e1d6f5fdef4b5e350066c1792ac463c2c2886e370f4674830",
+  "raw_row_count": 6168,
+  "raw_column_count": 18,
+  "canonical_day_count": 255,
+  "canonical_slot_count": 24480,
+  "excluded_invalid_dates": [
+    "20210713",
+    "20210715"
+  ],
+  "excluded_invalid_row_count": 48,
+  "continuity_gap_count": 2,
+  "input_steps": 96,
+  "horizon_steps": 1,
+  "candidate_window_count": 24384,
+  "valid_window_count": 24192,
+  "excluded_window_count": 192
+}

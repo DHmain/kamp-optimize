@@ -1,0 +1,51 @@
+{
+  "experiment": "time_series_15m",
+  "seed": 20260929,
+  "splitter": "expanding-window",
+  "input_steps": 96,
+  "horizon_steps": 1,
+  "min_train_windows": 11424,
+  "canonical_window_count": 24192,
+  "excluded_invalid_dates": [
+    "20210713",
+    "20210715"
+  ],
+  "folds": [
+    {
+      "fold": 1,
+      "train_window_count": 11424,
+      "train_target_start": "2021-01-02T00:00:00",
+      "train_target_end": "2021-04-30T23:45:00",
+      "valid_window_count": 3192,
+      "valid_target_start": "2021-05-01T00:00:00",
+      "valid_target_end": "2021-06-03T05:45:00"
+    },
+    {
+      "fold": 2,
+      "train_window_count": 14616,
+      "train_target_start": "2021-01-02T00:00:00",
+      "train_target_end": "2021-06-03T05:45:00",
+      "valid_window_count": 3192,
+      "valid_target_start": "2021-06-03T06:00:00",
+      "valid_target_end": "2021-07-06T11:45:00"
+    },
+    {
+      "fold": 3,
+      "train_window_count": 17808,
+      "train_target_start": "2021-01-02T00:00:00",
+      "train_target_end": "2021-07-06T11:45:00",
+      "valid_window_count": 3192,
+      "valid_target_start": "2021-07-06T12:00:00",
+      "valid_target_end": "2021-08-12T17:45:00"
+    },
+    {
+      "fold": 4,
+      "train_window_count": 21000,
+      "train_target_start": "2021-01-02T00:00:00",
+      "train_target_end": "2021-08-12T17:45:00",
+      "valid_window_count": 3192,
+      "valid_target_start": "2021-08-12T18:00:00",
+      "valid_target_end": "2021-09-14T23:45:00"
+    }
+  ]
+}
