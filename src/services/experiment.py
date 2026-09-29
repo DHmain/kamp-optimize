@@ -5,7 +5,6 @@ from __future__ import annotations
 import csv
 import json
 import math
-from dataclasses import asdict
 from pathlib import Path
 from typing import Iterable
 
@@ -63,11 +62,14 @@ def _daily_dataset(records: list[DailyRecord], indices: Iterable[int], scenario:
 def make_expanding_folds(records: list[DailyRecord]) -> list[tuple[list[int], list[int]]]:
     if len(records) < MIN_TRAIN_DAYS + N_FOLDS:
         raise ValueError("walk-forward fold에 필요한 유효 일자가 부족합니다.")
-    test_size = (len(records) - MIN_TRAIN_DAYS) // N_FOLDS
-    return [
-        (list(range(train_end)), list(range(train_end, train_end + test_size)))
-        for train_end in (MIN_TRAIN_DAYS + fold * test_size for fold in range(N_FOLDS))
-    ]
+    base_size, remainder = divmod(len(records) - MIN_TRAIN_DAYS, N_FOLDS)
+    validation_sizes = [base_size + int(fold < remainder) for fold in range(N_FOLDS)]
+    folds: list[tuple[list[int], list[int]]] = []
+    train_end = MIN_TRAIN_DAYS
+    for validation_size in validation_sizes:
+        folds.append((list(range(train_end)), list(range(train_end, train_end + validation_size))))
+        train_end += validation_size
+    return folds
 
 
 def _metrics(actual: np.ndarray, predicted: np.ndarray) -> dict[str, float]:
@@ -171,7 +173,7 @@ def render_feature_availability() -> str:
 
 def render_experiment_design(folds: list[tuple[list[int], list[int]]], records: list[DailyRecord], cleaning: dict[str, object]) -> str:
     fold_rows = "\n".join(
-        f"| {i + 1} | {records[train[0]].date:%Y-%m-%d} ~ {records[train[-1]].date:%Y-%m-%d} | {records[valid[0]].date:%Y-%m-%d} ~ {records[valid[-1]].date:%Y-%m-%d} |"
+        f"| {i + 1} | {records[train[0]].date:%Y-%m-%d} ~ {records[train[-1]].date:%Y-%m-%d} ({len(train)}일) | {records[valid[0]].date:%Y-%m-%d} ~ {records[valid[-1]].date:%Y-%m-%d} ({len(valid)}일, {len(valid) * 96}슬롯) |"
         for i, (train, valid) in enumerate(folds)
     )
     return f"""# 실험 설계서
@@ -180,7 +182,7 @@ def render_experiment_design(folds: list[tuple[list[int], list[int]]], records: 
 
 - 목표: 목표일 00시 기준 다음 날 96개 원본 15분 최대수요전력 `p(d+1,h,q)`.
 - `P_hour`와 `P_day`는 각각 시간 내·일 내 최대 15분 부하의 **파생 지표**이며 원본 공식 측정값이 아니다.
-- 시간 이상으로 제외한 일자: {', '.join(cleaning['excluded_invalid_dates'])} ({cleaning['excluded_invalid_day_count']}일).
+- canonical 유효 일자: {cleaning['canonical_day_count']}일. 시간 이상으로 제외한 일자: {', '.join(cleaning['excluded_invalid_dates'])} ({cleaning['excluded_invalid_day_count']}일, {cleaning['excluded_invalid_row_count']}행).
 - 난수 시드: {SEED}. 원본: `data/raw/` CSV.
 
 ## 시나리오
@@ -194,7 +196,7 @@ def render_experiment_design(folds: list[tuple[list[int], list[int]]], records: 
 | ---: | --- | --- |
 {fold_rows}
 
-모든 전처리와 Q95, 확률 보정, 잔차 구간은 해당 fold 학습 구간에서만 계산한다. 랜덤 분할은 사용하지 않는다.
+각 검증일은 정확히 한 fold에만 속하고, 첫 120일은 최초 학습 구간이며 이후 유효 일자는 검증 구간으로 빠짐없이 배정한다. 모든 전처리와 Q95, 확률 보정, 잔차 구간은 해당 fold 학습 구간에서만 계산한다. 랜덤 분할은 사용하지 않는다.
 
 ## 모델과 탐색 범위
 
@@ -210,19 +212,49 @@ def render_experiment_design(folds: list[tuple[list[int], list[int]]], records: 
 """
 
 
+def write_experiment_plan(records: list[DailyRecord], cleaning: dict[str, object], project_root: Path) -> list[tuple[list[int], list[int]]]:
+    folds = make_expanding_folds(records)
+    reports = project_root / "reports"
+    config_dir = project_root / "artifacts" / "configs"
+    reports.mkdir(parents=True, exist_ok=True)
+    config_dir.mkdir(parents=True, exist_ok=True)
+    (reports / "experiment_design.md").write_text(render_experiment_design(folds, records, cleaning), encoding="utf-8")
+    manifest_folds = [
+        {
+            "fold": fold_no,
+            "train_start": records[train[0]].date.strftime("%Y-%m-%d"),
+            "train_end": records[train[-1]].date.strftime("%Y-%m-%d"),
+            "train_day_count": len(train),
+            "valid_start": records[valid[0]].date.strftime("%Y-%m-%d"),
+            "valid_end": records[valid[-1]].date.strftime("%Y-%m-%d"),
+            "valid_day_count": len(valid),
+            "valid_slot_count": len(valid) * 96,
+        }
+        for fold_no, (train, valid) in enumerate(folds, start=1)
+    ]
+    manifest = {
+        "seed": SEED,
+        "splitter": "expanding-window",
+        "min_train_days": MIN_TRAIN_DAYS,
+        "canonical_day_count": len(records),
+        "excluded_invalid_dates": cleaning["excluded_invalid_dates"],
+        "excluded_invalid_day_count": cleaning["excluded_invalid_day_count"],
+        "excluded_invalid_row_count": cleaning["excluded_invalid_row_count"],
+        "folds": manifest_folds,
+    }
+    (config_dir / "fold_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    return folds
+
+
 def run_experiment(records: list[DailyRecord], cleaning: dict[str, object], project_root: Path) -> None:
     reports = project_root / "reports"
-    artifacts = project_root / "artifacts"
-    folds = make_expanding_folds(records)
+    folds = write_experiment_plan(records, cleaning, project_root)
     (reports / "feature_availability.md").write_text(render_feature_availability(), encoding="utf-8")
-    (reports / "experiment_design.md").write_text(render_experiment_design(folds, records, cleaning), encoding="utf-8")
-    manifests = []
     metric_rows: list[dict[str, object]] = []
     prediction_rows: list[dict[str, object]] = []
     ablation_rows: list[dict[str, object]] = []
 
     for fold_no, (train_indices, valid_indices) in enumerate(folds, start=1):
-        manifests.append({"fold": fold_no, "train_dates": [records[i].date.strftime("%Y-%m-%d") for i in train_indices], "valid_dates": [records[i].date.strftime("%Y-%m-%d") for i in valid_indices]})
         for scenario in ("S0", "S1"):
             train_x, train_y = _slot_dataset(records, train_indices, scenario)
             valid_x, valid_y = _slot_dataset(records, valid_indices, scenario)
@@ -273,8 +305,6 @@ def run_experiment(records: list[DailyRecord], cleaning: dict[str, object], proj
                 leak_metrics = _metrics(valid_y, leak_model.predict(leak_valid_x))
                 ablation_rows.append({"fold": fold_no, "model": "rf", "without_personnel_mae": clean_metrics["mae"], "with_personnel_mae": leak_metrics["mae"], "without_personnel_rmse": clean_metrics["rmse"], "with_personnel_rmse": leak_metrics["rmse"], "interpretation": "누수 진단 전용; 배포 모델 금지"})
 
-    (artifacts / "configs").mkdir(parents=True, exist_ok=True)
-    (artifacts / "configs" / "fold_manifest.json").write_text(json.dumps({"seed": SEED, "excluded_invalid_dates": cleaning["excluded_invalid_dates"], "folds": manifests}, ensure_ascii=False, indent=2), encoding="utf-8")
     _write_csv(reports / "metrics_by_fold.csv", metric_rows)
     _write_csv(reports / "model_comparison.csv", metric_rows)
     _write_csv(reports / "leakage_ablation.csv", ablation_rows)

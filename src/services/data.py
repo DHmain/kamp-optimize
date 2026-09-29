@@ -134,7 +134,12 @@ def build_daily_records(raw_path: Path) -> tuple[list[DailyRecord], dict[str, An
             )
         )
     records.sort(key=lambda record: record.date)
-    return records, {"excluded_invalid_dates": sorted(invalid_dates), "excluded_invalid_day_count": len(invalid_dates)}
+    return records, {
+        "canonical_day_count": len(records),
+        "excluded_invalid_dates": sorted(invalid_dates),
+        "excluded_invalid_day_count": len(invalid_dates),
+        "excluded_invalid_row_count": sum(len(by_date[date_text]) for date_text in invalid_dates),
+    }
 
 
 def render_data_validation_report(audit: dict[str, Any], cleaning: dict[str, Any]) -> str:

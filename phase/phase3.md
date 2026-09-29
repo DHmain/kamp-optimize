@@ -32,3 +32,8 @@
 - 모든 fold에서 train 종료일이 validation 시작일보다 앞선다.
 - manifest가 없거나 fold별 제외 행 수가 기록되지 않으면 Phase 4로 진행하지 않는다.
 
+## 실행 기록 (2026-09-29)
+
+- `.venv\\Scripts\\python.exe src/main.py --plan-only`로 모델 학습 없이 `reports/experiment_design.md`와 `artifacts/configs/fold_manifest.json`을 생성했다.
+- canonical 유효 일자 255개를 첫 120일 학습과 4개 expanding 검증 fold(34일, 34일, 34일, 33일)로 구성했다. 검증 구간은 첫 학습 구간 이후의 유효 일자를 빠짐없이 한 번씩 포함한다.
+- 시간 이상 2일·48행은 manifest에 기록했고, 컴파일과 3개 회귀 테스트를 통과했다.

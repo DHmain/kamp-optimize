@@ -6,12 +6,13 @@ import argparse
 from pathlib import Path
 
 from services.data import audit_raw_csv, build_daily_records, find_raw_csv, render_data_validation_report
-from services.experiment import run_experiment
+from services.experiment import run_experiment, write_experiment_plan
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--audit-only", action="store_true")
+    parser.add_argument("--plan-only", action="store_true")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     audit = audit_raw_csv(find_raw_csv(root))
@@ -26,6 +27,10 @@ def main() -> None:
     if args.audit_only:
         return
     records, cleaning = build_daily_records(find_raw_csv(root))
+    if args.plan_only:
+        write_experiment_plan(records, cleaning, root)
+        print("walk-forward 계획 작성: reports/experiment_design.md와 artifacts/configs/fold_manifest.json을 확인하세요.")
+        return
     run_experiment(records, cleaning, root)
     print("walk-forward 실험 완료: reports/와 artifacts/configs/fold_manifest.json을 확인하세요.")
 

@@ -1,0 +1,54 @@
+{
+  "seed": 20260929,
+  "splitter": "expanding-window",
+  "min_train_days": 120,
+  "canonical_day_count": 255,
+  "excluded_invalid_dates": [
+    "20210713",
+    "20210715"
+  ],
+  "excluded_invalid_day_count": 2,
+  "excluded_invalid_row_count": 48,
+  "folds": [
+    {
+      "fold": 1,
+      "train_start": "2021-01-01",
+      "train_end": "2021-04-30",
+      "train_day_count": 120,
+      "valid_start": "2021-05-01",
+      "valid_end": "2021-06-03",
+      "valid_day_count": 34,
+      "valid_slot_count": 3264
+    },
+    {
+      "fold": 2,
+      "train_start": "2021-01-01",
+      "train_end": "2021-06-03",
+      "train_day_count": 154,
+      "valid_start": "2021-06-04",
+      "valid_end": "2021-07-07",
+      "valid_day_count": 34,
+      "valid_slot_count": 3264
+    },
+    {
+      "fold": 3,
+      "train_start": "2021-01-01",
+      "train_end": "2021-07-07",
+      "train_day_count": 188,
+      "valid_start": "2021-07-08",
+      "valid_end": "2021-08-12",
+      "valid_day_count": 34,
+      "valid_slot_count": 3264
+    },
+    {
+      "fold": 4,
+      "train_start": "2021-01-01",
+      "train_end": "2021-08-12",
+      "train_day_count": 222,
+      "valid_start": "2021-08-13",
+      "valid_end": "2021-09-14",
+      "valid_day_count": 33,
+      "valid_slot_count": 3168
+    }
+  ]
+}

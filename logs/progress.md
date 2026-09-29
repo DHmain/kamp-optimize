@@ -2,6 +2,8 @@
 
 ## 2026-09-29
 
+- `skill-creator`로 `.agents/skills/phase-execute-check/SKILL.md`를 추가했다. 이 스킬은 phase 실행 전에 `logs/progress.md`, `reports/current_status.md`, phase 문서와 직접 선행 산출물을 읽어 진행 가능 또는 진행 보류를 읽기 전용으로 판정한다.
+- `skill-validator` 기준으로 경로·케밥 이름·YAML·한국어 본문·한자 금지·불필요한 보조 파일·생성 근거 반영을 검사해 통과했다.
 - Phase 1 읽기 전용 감사를 실행했다. `data/raw/okm_augumented_2021.csv`의 SHA-256은 가이드북 기록과 동일하며, 6,168행·18열, 유효 24시간 일자 255일, 시간 이상 48행(20210713·20210715), 풍속 3행·강수량 1행 결측을 재확인했다.
 - 공장인원 감사는 소수 첫째 자리 반올림 비교가 아니라 `생산량 / (15분+30분+45분+60분)`의 비반올림 비율을 `1e-8` 허용오차로 비교하도록 `src/services/data.py`를 수정했다. 비결측 6,151행이 모두 일치하며, 누수 변수로서 주모형 제외 규칙은 변함없다.
 - 프로젝트 `.venv`를 생성하고 Python 3.12.10, `numpy 2.5.3`, `scikit-learn 1.9.1`, `pytest 8.4.2`를 설치했다. `.venv\\Scripts\\python.exe -m py_compile src/main.py src/services/data.py src/services/experiment.py` 및 `.venv\\Scripts\\python.exe src/main.py --audit-only`가 성공했고, 감사 보고서를 생성 코드로 재생성했다.
@@ -9,6 +11,9 @@
 - Phase 2 시간 가용성 검토를 실행해 `reports/feature_availability.md`를 생성했다. S0는 목표일 달력·전기요금(계절)·인건비와 이전 유효 일자의 `P_day` lag·7일 요약만, S1은 여기에 목표일 생산량만 조건부로 더한다.
 - 기상 관측값·공장인원·목표일/이후 전력 및 `P_hour`·`P_day`·제공 평균은 S0/S1에서 차단했다. S1 ERP 확정·수정 시각과 S2 기상 예보 발행시각은 계속 `검증 필요`다.
 - `.venv\\Scripts\\python.exe -m py_compile src/services/experiment.py tests/test_data_audit.py` 및 `.venv\\Scripts\\python.exe -m pytest tests`를 실행해 테스트 2건이 통과했다. 추가 테스트는 S0에 목표일 생산량·공장인원이 없고 S1만 생산량을 추가함을 검증한다.
+- Phase 3을 실행했다. `--plan-only` 경로를 추가해 모델 학습 없이 `reports/experiment_design.md`와 `artifacts/configs/fold_manifest.json`을 생성했다.
+- canonical 유효 일자 255개는 최초 학습 120일 뒤 expanding 검증 4개 fold(34·34·34·33일)로 배정했다. 각 검증일은 한 fold에만 속하며, 시간 이상 2일·48행은 manifest에 기록했다.
+- `.venv\\Scripts\\python.exe -m py_compile src/main.py src/services/data.py src/services/experiment.py tests/test_data_audit.py`와 `.venv\\Scripts\\python.exe -m pytest tests`를 실행해 테스트 3건이 통과했다. 새 회귀 테스트는 fold의 시간 순서, 검증일 전체 배정, manifest 제외 행 기록을 검증한다.
 - 실험 지도 계획을 `phase/phase1.md`부터 `phase/phase6.md`까지 작성했다. 단계는 데이터 계약 재검증, S0/S1 가용성 승인, walk-forward 계약, 모델 실행, 피크·누수 평가, 재현성 보고 순서다.
 - 이 계획은 아직 모델 실행 결과가 아니라 실행 게이트다. ERP 생산계획 확정 시각과 기상 예보 발행 시각은 계속 `검증 필요`이며, S1·S2 배포 주장은 보류한다.
 

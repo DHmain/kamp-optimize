@@ -9,7 +9,8 @@
 # 단계 설계 현황 (2026-09-29)
 
 - 지도 계획 문서 `phase/phase1.md`~`phase/phase6.md`를 작성했다.
-- Phase 1 원본 감사와 Phase 2 S0/S1 feature 가용성 승인을 완료했다. 다음 게이트는 Phase 3의 expanding walk-forward fold와 실험 설계서 승인이다.
+- `phase-execute-check` 스킬을 추가해 각 phase 실행 요청 전에 선행 gate와 상태 기록을 점검할 수 있게 했다.
+- Phase 1 원본 감사, Phase 2 S0/S1 feature 가용성 승인, Phase 3 expanding walk-forward fold와 실험 설계서 승인을 완료했다. 다음 게이트는 Phase 4 모델 포트폴리오 실행이다.
 - 이 항목은 전체 실험의 계획 수립 완료만 뜻하며, 모델 학습·평가·최종 보고는 아직 완료되지 않았다.
 
 # 프롬프트
