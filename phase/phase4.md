@@ -28,3 +28,8 @@
 - 기준선·RF·HGB·soft voting·direct peak ablation이 동일 평가 규약에서 비교 가능하다.
 - S0/S1을 합쳐 평균낸 단일 성능표만으로 결론을 내리지 않는다.
 
+## 실행 기록 (2026-09-29)
+
+- 고정된 expanding fold에서 seasonal naive, RF, HGB, soft voting, direct daily peak 회귀와 공장인원 누수 진단을 실행했다.
+- `reports/metrics_by_fold.csv`와 `reports/model_comparison.csv`는 80행(4 fold × S0/S1 × 시나리오별 10행), `reports/daily_predictions.csv`는 270행, `reports/leakage_ablation.csv`는 S0 fold별 4행을 기록한다.
+- 산출물 구조·수치 형식·S0/S1 분리·fold 완결성을 검증했고, 회귀 테스트 3건을 통과했다. 성능 우열과 배포 가능성의 해석은 Phase 5 이후에만 수행한다.

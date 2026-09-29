@@ -31,3 +31,9 @@
 - 피크 임계값과 보정기가 fold 밖 자료를 사용하지 않았음을 검증한다.
 - 누수 ablation은 최종 후보 모델 표와 분리되고, S1 가정은 결과 표에도 유지된다.
 
+## 실행 기록 (2026-09-29)
+
+- `--evaluate-only`로 `reports/phase5_evaluation.md`와 `reports/uncertainty_coverage.csv`를 생성했다. 모든 수치는 out-of-fold 결과를 슬롯 수 또는 일 수로 가중 집계했다.
+- seasonal naive가 S0/S1 모두에서 가장 낮은 슬롯 MAE(23.4309)와 파생 `P_day` MAE(30.5704)를 보였다. 이 관찰은 해당 fold의 비교 결과이며 배포 성능을 뜻하지 않는다.
+- 위험 분류는 S0/S1 모두 실제 고위험 17일 중 1일만 탐지해 recall 0.0588, false negative 16건이다. 명목 90% 구간의 전체 슬롯 coverage는 0.4049~0.6742로 낮다.
+- 공장인원 포함 RF는 S0 RF보다 MAE가 23.2632 낮지만 누수 진단 전용이다. 피크 조건부 coverage와 반복 profile·시간대별 슬롯 오류는 저장 산출물 부족으로 계산하지 못해 제한사항으로 남겼다.

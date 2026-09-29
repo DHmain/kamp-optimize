@@ -6,6 +6,7 @@ import argparse
 from pathlib import Path
 
 from services.data import audit_raw_csv, build_daily_records, find_raw_csv, render_data_validation_report
+from services.evaluation import evaluate_phase5
 from services.experiment import run_experiment, write_experiment_plan
 
 
@@ -13,6 +14,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--audit-only", action="store_true")
     parser.add_argument("--plan-only", action="store_true")
+    parser.add_argument("--evaluate-only", action="store_true")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     audit = audit_raw_csv(find_raw_csv(root))
@@ -25,6 +27,10 @@ def main() -> None:
     report_path.write_text(report, encoding="utf-8")
     print(f"데이터 감사 보고서 작성: {report_path}")
     if args.audit_only:
+        return
+    if args.evaluate_only:
+        evaluate_phase5(root)
+        print("Phase 5 평가 작성: reports/phase5_evaluation.md와 reports/uncertainty_coverage.csv를 확인하세요.")
         return
     records, cleaning = build_daily_records(find_raw_csv(root))
     if args.plan_only:

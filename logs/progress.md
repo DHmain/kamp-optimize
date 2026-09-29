@@ -2,6 +2,8 @@
 
 ## 2026-09-29
 
+- 현재 디렉터리·원본·fold manifest 상태를 재점검했다. 원본 `okm_augumented_2021.csv`는 437,447 bytes, SHA-256 `8f7af2e49366c93e1d6f5fdef4b5e350066c1792ac463c2c2886e370f4674830`, 6,168행이며 시간 이상 48행(20210713·20210715)을 유지한다.
+- `artifacts/configs/fold_manifest.json`은 존재하며 seed `20260929`, expanding-window 4개 fold, canonical 255일, 제외 48행, 총 검증 12,960슬롯을 기록한다. `reports/current_status.md`의 오래된 “fold manifest 없음” 문구를 정정했다.
 - `skill-creator`로 `.agents/skills/phase-execute-check/SKILL.md`를 추가했다. 이 스킬은 phase 실행 전에 `logs/progress.md`, `reports/current_status.md`, phase 문서와 직접 선행 산출물을 읽어 진행 가능 또는 진행 보류를 읽기 전용으로 판정한다.
 - `skill-validator` 기준으로 경로·케밥 이름·YAML·한국어 본문·한자 금지·불필요한 보조 파일·생성 근거 반영을 검사해 통과했다.
 - Phase 1 읽기 전용 감사를 실행했다. `data/raw/okm_augumented_2021.csv`의 SHA-256은 가이드북 기록과 동일하며, 6,168행·18열, 유효 24시간 일자 255일, 시간 이상 48행(20210713·20210715), 풍속 3행·강수량 1행 결측을 재확인했다.
@@ -14,6 +16,12 @@
 - Phase 3을 실행했다. `--plan-only` 경로를 추가해 모델 학습 없이 `reports/experiment_design.md`와 `artifacts/configs/fold_manifest.json`을 생성했다.
 - canonical 유효 일자 255개는 최초 학습 120일 뒤 expanding 검증 4개 fold(34·34·34·33일)로 배정했다. 각 검증일은 한 fold에만 속하며, 시간 이상 2일·48행은 manifest에 기록했다.
 - `.venv\\Scripts\\python.exe -m py_compile src/main.py src/services/data.py src/services/experiment.py tests/test_data_audit.py`와 `.venv\\Scripts\\python.exe -m pytest tests`를 실행해 테스트 3건이 통과했다. 새 회귀 테스트는 fold의 시간 순서, 검증일 전체 배정, manifest 제외 행 기록을 검증한다.
+- Phase 4 전체 walk-forward 모델 실행을 완료했다. seasonal naive, RF, HGB, soft voting, direct daily peak 회귀와 공장인원 누수 진단을 4개 fold의 S0/S1 계약으로 실행했다.
+- 실행 산출물 검증 결과 `metrics_by_fold.csv`·`model_comparison.csv` 80행, `daily_predictions.csv` 270행, `leakage_ablation.csv` 4행이며 4개 fold·S0/S1 8개 조합과 모델·과제 구성이 완결됐다. 지표의 MAE·RMSE 수치 형식 오류는 없었다.
+- `.venv\\Scripts\\python.exe -m pytest tests`를 재실행해 3건이 통과했다. 성능 우열과 배포 가능성 결론은 Phase 5 분석 전까지 기록하지 않는다.
+- Phase 5를 실행해 `reports/phase5_evaluation.md`와 `reports/uncertainty_coverage.csv`를 생성했다. out-of-fold 가중 집계에서 seasonal naive의 슬롯 MAE는 23.4309, 파생 `P_day` MAE는 30.5704로 비교 모델 중 가장 낮았다.
+- 위험 분류는 S0/S1 모두 고위험 17일 중 1일 탐지(recall 0.0588, FN 16)였고, 명목 90% 구간 coverage는 0.4049~0.6742였다. 공장인원 포함 S0 RF는 MAE가 23.2632 낮았으나 누수 진단 전용이다.
+- 피크 조건부 coverage와 반복 profile·시간대별 슬롯 오류는 저장된 slot별 예측구간 또는 예측값이 없어 이번 산출물만으로 계산하지 못했다. 이를 제한사항으로 남기며 배포 가능성 결론을 보류한다. `.venv\\Scripts\\python.exe -m pytest tests`는 3건 통과했다.
 - 실험 지도 계획을 `phase/phase1.md`부터 `phase/phase6.md`까지 작성했다. 단계는 데이터 계약 재검증, S0/S1 가용성 승인, walk-forward 계약, 모델 실행, 피크·누수 평가, 재현성 보고 순서다.
 - 이 계획은 아직 모델 실행 결과가 아니라 실행 게이트다. ERP 생산계획 확정 시각과 기상 예보 발행 시각은 계속 `검증 필요`이며, S1·S2 배포 주장은 보류한다.
 
