@@ -31,8 +31,8 @@ def _write_csv(path: Path, rows: list[dict[str, object]]) -> None:
         writer.writerows(rows)
 
 
-def evaluate_phase5(project_root: Path) -> None:
-    reports = project_root / "reports"
+def evaluate_phase5(project_root: Path, reports_dir: Path | None = None) -> None:
+    reports = reports_dir or project_root / "reports"
     metrics = _rows(reports / "metrics_by_fold.csv")
     predictions = _rows(reports / "daily_predictions.csv")
     ablation = _rows(reports / "leakage_ablation.csv")

@@ -10,3 +10,10 @@
 - 날씨 관측값은 예보 발행 시각이 확인되기 전까지 입력으로 사용하지 않는다.
 
 정확한 근거와 예외는 루트의 `official_guidebook_reconciliation.md`를 참조한다.
+
+## 새 15분 시계열 실험
+
+- `time_series_15m`은 day-ahead를 대체하지 않는 별도 트랙이다. 매 15분 시점 `t`에 관측된 과거 전력으로 `t+1`을 예측한다.
+- 직전 전력은 이 트랙에서 가용한 입력이지만, 미래 슬롯·`공장인원`·가용 시점 미확인 생산량·실측 날씨는 입력으로 쓰지 않는다.
+- 시간 이상 일자와 결측으로 끊긴 구간을 넘는 sequence window는 만들지 않는다.
+- 상세 계약은 `docs/time_series_15m_experiment.md`, 기존 결과는 `reports/regression/`을 참조한다.

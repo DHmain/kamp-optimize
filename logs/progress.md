@@ -2,6 +2,12 @@
 
 ## 2026-09-29
 
+- 새 `time_series_15m` 실험 트랙을 위한 디렉터리·파일 계약을 추가했다. 기존 day-ahead 산출물은 `reports/regression/`에 보존하고, 새 결과는 `reports/time_series_15m/`, 설정과 manifest는 `artifacts/configs/time_series_15m/`에 격리한다.
+- `src/services/sequence_data.py`는 timestamp가 연속된 15분 구간에서만 입력·target window를 만들며, 끊긴 구간을 가로지르는 window를 차단한다. 아직 LSTM/GRU를 학습하거나 성능을 주장하지 않았다.
+
+- Phase 6 완료: `reports/final_summary.md`에 데이터 범위, S0/S1 feature 계약, 4개 walk-forward fold 결과, 누수 진단, 위험·불확실성 평가, 배포 보류 근거, 재실행 명령을 통합했다. S0 계절 나이브가 슬롯 오차 비교에서 최선이지만 위험 재현율 0.0588과 최대 90% 구간 포함률 0.6742로 운영 배포는 보류한다.
+- 미검증 항목: S1 ERP 확정 시점, 기상 발행 시점, 피크 조건부 포함률 및 슬롯별 세부 오차. 원본 데이터는 수정하지 않았다.
+
 - 현재 디렉터리·원본·fold manifest 상태를 재점검했다. 원본 `okm_augumented_2021.csv`는 437,447 bytes, SHA-256 `8f7af2e49366c93e1d6f5fdef4b5e350066c1792ac463c2c2886e370f4674830`, 6,168행이며 시간 이상 48행(20210713·20210715)을 유지한다.
 - `artifacts/configs/fold_manifest.json`은 존재하며 seed `20260929`, expanding-window 4개 fold, canonical 255일, 제외 48행, 총 검증 12,960슬롯을 기록한다. `reports/current_status.md`의 오래된 “fold manifest 없음” 문구를 정정했다.
 - `skill-creator`로 `.agents/skills/phase-execute-check/SKILL.md`를 추가했다. 이 스킬은 phase 실행 전에 `logs/progress.md`, `reports/current_status.md`, phase 문서와 직접 선행 산출물을 읽어 진행 가능 또는 진행 보류를 읽기 전용으로 판정한다.

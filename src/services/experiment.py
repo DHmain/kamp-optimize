@@ -212,9 +212,14 @@ def render_experiment_design(folds: list[tuple[list[int], list[int]]], records: 
 """
 
 
-def write_experiment_plan(records: list[DailyRecord], cleaning: dict[str, object], project_root: Path) -> list[tuple[list[int], list[int]]]:
+def write_experiment_plan(
+    records: list[DailyRecord],
+    cleaning: dict[str, object],
+    project_root: Path,
+    reports_dir: Path | None = None,
+) -> list[tuple[list[int], list[int]]]:
     folds = make_expanding_folds(records)
-    reports = project_root / "reports"
+    reports = reports_dir or project_root / "reports"
     config_dir = project_root / "artifacts" / "configs"
     reports.mkdir(parents=True, exist_ok=True)
     config_dir.mkdir(parents=True, exist_ok=True)
@@ -246,9 +251,14 @@ def write_experiment_plan(records: list[DailyRecord], cleaning: dict[str, object
     return folds
 
 
-def run_experiment(records: list[DailyRecord], cleaning: dict[str, object], project_root: Path) -> None:
-    reports = project_root / "reports"
-    folds = write_experiment_plan(records, cleaning, project_root)
+def run_experiment(
+    records: list[DailyRecord],
+    cleaning: dict[str, object],
+    project_root: Path,
+    reports_dir: Path | None = None,
+) -> None:
+    reports = reports_dir or project_root / "reports"
+    folds = write_experiment_plan(records, cleaning, project_root, reports)
     (reports / "feature_availability.md").write_text(render_feature_availability(), encoding="utf-8")
     metric_rows: list[dict[str, object]] = []
     prediction_rows: list[dict[str, object]] = []

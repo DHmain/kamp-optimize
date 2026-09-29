@@ -2,7 +2,7 @@
 
 ## 1. 목적과 설계 범위
 
-이 문서는 `official_guidebook_reconciliation.md`를 최우선 근거로 하여, 다음 날 96개 15분 구간 최대수요전력을 예측하고 일일 피크 위험을 산출하는 실험을 **재현 가능하고 누수 없이** 수행하기 위한 Codex 작업 체계를 정의한다.
+이 문서는 `official_guidebook_reconciliation.md`를 최우선 근거로 하여, 다음 날 96개 15분 구간 최대수요전력을 예측하고 일일 피크 위험을 산출하는 실험을 **재현 가능하고 누수 없이** 수행하기 위한 Codex 작업 체계를 정의한다. 새 `time_series_15m` 롤링 예측은 별도 계약이며 `docs/time_series_15m_experiment.md`를 함께 따른다.
 
 이 문서는 모델 성능을 보장하지 않는다. 데이터의 실제 컬럼, ERP 생산계획의 확정 시각, 기상 예보의 발행 시각은 실행 단계에서 검증해야 하며, 확인되지 않은 항목은 항상 `검증 필요`로 기록한다.
 
@@ -196,6 +196,10 @@ artifacts/
 ```
 
 `final_summary.md`에는 S0와 S1 성능을 분리하고, 생산계획 확정시각과 기상 예보 발행시각의 미확인 상태를 반드시 제한사항으로 표기한다.
+
+### 10.1 15분 롤링 시계열 트랙
+
+`time_series_15m`은 과거 관측열로 다음 15분 슬롯을 예측하며, day-ahead와 다른 실험이다. 연속 timestamp 검증, 입력 window와 target의 분리, 시간순 fold를 별도 검증한다. 결과는 `reports/time_series_15m/`, 실행 설정과 fold manifest는 `artifacts/configs/time_series_15m/`, 예측은 `artifacts/predictions/time_series_15m/`에 저장한다. 기존 결과는 `reports/regression/`에 보존한다.
 
 ## 11. 구현 순서
 
