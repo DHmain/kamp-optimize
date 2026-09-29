@@ -71,7 +71,11 @@ def audit_raw_csv(raw_path: Path) -> dict[str, Any]:
     ]
     personnel_rows = [row for row in rows if row["공장인원"].strip()]
     personnel_matches = sum(
-        abs(_as_float(row["공장인원"]) - round(_as_float(row["생산량"]) / sum(_as_float(row[col]) for col in POWER_COLUMNS), 1)) < 1e-9
+        abs(
+            _as_float(row["공장인원"])
+            - _as_float(row["생산량"]) / sum(_as_float(row[col]) for col in POWER_COLUMNS)
+        )
+        < 1e-8
         for row in personnel_rows
     )
     days: dict[str, list[dict[str, str]]] = defaultdict(list)
@@ -149,7 +153,7 @@ def render_data_validation_report(audit: dict[str, Any], cleaning: dict[str, Any
 - 시간 범위 밖 행: {audit['invalid_time_row_count']}행. 대상 일자: {invalid_dates}
 - 실험에서 위 시간 이상 일자는 시간순으로 복원하지 않고 목표일·lag 원천에서 모두 제외한다.
 - `평균`과 4개 전력 열의 재계산 평균은 {audit['average_exact_match_count']:,}행에서 정확히 일치하며 최대 절대 차이는 {audit['average_max_absolute_difference']:.1f}이다.
-- `공장인원` 비결측 {audit['personnel_nonmissing_count']:,}행 중 {audit['personnel_formula_match_count']:,}행이 `생산량 / (15분+30분+45분+60분)`의 소수 첫째 자리 반올림과 일치한다. 주모형 feature에서 제외한다.
+- `공장인원` 비결측 {audit['personnel_nonmissing_count']:,}행 중 {audit['personnel_formula_match_count']:,}행이 `생산량 / (15분+30분+45분+60분)`과 허용오차 `1e-8` 안에서 일치한다. 주모형 feature에서 제외한다.
 
 ## 결측
 

@@ -13,5 +13,6 @@ description: 검증된 전력 예측 실험 산출물에서 재현 가능한 최
 4. 기준선, Random Forest, HistGradientBoosting, soft voting, 직접 피크 ablation을 동일 fold 기준으로 비교한다. `공장인원` 결과는 누수 진단 전용임을 표시한다.
 5. 원본 파일 해시, 입력 경로, seed, 코드와 설정 버전, fold 경계, 제외 행 수, 실행 명령, 결과 파일 경로를 기록한다.
 6. `reports/final_summary.md`와 필요한 비교 CSV를 작성하고, `logs/progress.md`에 실행 여부, 결과, 제한사항, 미검증 가정을 남긴다.
+7. 각 phase가 실행 될 때, 또는 실험이 진행 될 때 마다 'current_status_mmddhhmm'를 /log폴더 밑에 남긴다. 
 
 원인 설비나 실제 요금 산정 단위는 제공 자료만으로 특정하지 않는다. 기상 예보 발행 시각 또는 ERP 등록 시각이 확인되지 않으면 해당 가정을 `검증 필요`로 표시한다.
