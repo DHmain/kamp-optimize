@@ -12,6 +12,7 @@
 - `phase-execute-check` 스킬을 추가해 각 phase 실행 요청 전에 선행 gate와 상태 기록을 점검할 수 있게 했다.
 - Phase 1 원본 감사, Phase 2 S0/S1 feature 가용성 승인, Phase 3 expanding walk-forward 설계, Phase 4 모델 포트폴리오 실행, Phase 5 피크 위험·우선순위·누수 진단 분석, Phase 6 최종 재현성 보고를 완료했다. 완료 기록은 `tasks/done/2026-09-29-day-ahead-experiment.md`에 남겼다.
 - 새 작업: `docs/time_series_15m_experiment.md`의 15분 롤링 시계열 AI 실험을 준비한다. day-ahead 결과와 분리된 설정·fold·산출물 경로를 사용하며, LSTM/GRU 학습은 feature 가용성 승인과 실행 설계 확정 뒤에 시작한다.
+- `phase/time_series_15m_phase1.md`부터 `time_series_15m_phase7.md`까지의 새 실행 계획을 따른다. 각 phase 종료 시 실험 평가 에이전트의 판정과 별도 평가 로그를 남긴다.
 - 이 항목은 전체 실험의 계획 수립 완료만 뜻하며, 모델 학습·평가·최종 보고는 아직 완료되지 않았다.
 
 # 프롬프트

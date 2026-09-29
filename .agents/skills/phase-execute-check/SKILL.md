@@ -9,15 +9,15 @@ description: phase 실행 전에 진행 가능 여부를 판정할 때 현재 �
 
 ## 입력 확인
 
-1. 요청에서 대상 phase 번호를 확인한다. 번호가 없으면 실행하지 말고 대상 phase를 물어본다.
-2. `phase/phase<번호>.md`, `logs/progress.md`, `reports/current_status.md`를 읽는다.
+1. 요청에서 실험 트랙과 대상 phase 번호를 확인한다. 트랙이 없으면 기존 day-ahead와 `time_series_15m` 중 대상을 물어본다.
+2. day-ahead는 `phase/phase<번호>.md`와 `reports/regression/current_status.md`, `time_series_15m`은 `phase/time_series_15m_phase<번호>.md`와 `reports/time_series_15m/`의 최신 상태 기록을 읽는다. 두 트랙 모두 `logs/progress.md`를 읽는다.
 3. 대상 phase가 요구하는 직접 선행 산출물이 있으면 그 파일도 읽는다. 예를 들어 feature 승인에는 `reports/data_validation.md`, walk-forward 설계에는 `reports/feature_availability.md`를 확인한다.
 
 ## 판정 기준
 
 아래를 모두 만족하면 `진행 가능`으로 판정한다.
 
-- 대상 phase 문서가 있고, 그 문서의 목적과 실행 항목이 현재 요청과 맞는다.
+- 대상 트랙의 phase 문서가 있고, 그 문서의 목적과 실행 항목이 현재 요청과 맞는다.
 - `logs/progress.md`와 `reports/current_status.md`가 선행 phase 완료 여부와 남은 작업에서 서로 어긋나지 않는다.
 - 대상 phase에 필요한 선행 산출물이 존재하고, 내용이 현재 원본·시나리오·제외 규칙과 맞는다.
 - 현재 상태에 대상 phase의 실행을 막는 미해결 오류나 누락이 없다.
@@ -48,7 +48,7 @@ ERP 생산계획 확정 시각과 기상 예보 발행 시각의 `검증 필요`
 
 ```text
 판정: 진행 가능 | 진행 보류
-대상: Phase <번호>
+대상: <실험트랙> Phase <번호>
 근거: <상태 문서와 산출물의 확인 결과>
 다음 행동: <실행 가능 항목 또는 먼저 해결할 가장 작은 항목>
 ```

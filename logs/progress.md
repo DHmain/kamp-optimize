@@ -2,6 +2,12 @@
 
 ## 2026-09-29
 
+- `time_series_15m`의 7개 phase 계획을 `phase/time_series_15m_phase1.md`부터 `time_series_15m_phase7.md`에 작성했다. 계획 단계만 완료했으며 Phase 1 데이터 감사와 모델 실행은 아직 시작하지 않았다.
+- 각 phase는 `phase-execute-check` 선행 판정, phase 보고, `experiment-evaluation-agent`의 진행도·방법·결과 의미·대안 평가를 요구한다.
+
+- `experiment-evaluation-agent` 스킬을 `.agents/skills/experiment-evaluation-agent/SKILL.md`에 추가했다. 각 phase와 전체 실험 종료 시 진행도, 시간순성·누수·재현성, 결과의 통계적·실무적 의미, 원인 가설과 대안을 평가하고 별도 평가 보고서와 로그를 남기도록 했다.
+- 스킬의 경로, YAML 앞부분, 이름, 본문, 한자 문자 금지, 불필요한 보조 파일 유무를 수동 검사했다. `quick_validate.py`는 가상환경에 `yaml` 모듈이 없어 자동 형식 검사를 수행하지 못했다.
+
 - 새 `time_series_15m` 실험 트랙을 위한 디렉터리·파일 계약을 추가했다. 기존 day-ahead 산출물은 `reports/regression/`에 보존하고, 새 결과는 `reports/time_series_15m/`, 설정과 manifest는 `artifacts/configs/time_series_15m/`에 격리한다.
 - `src/services/sequence_data.py`는 timestamp가 연속된 15분 구간에서만 입력·target window를 만들며, 끊긴 구간을 가로지르는 window를 차단한다. 아직 LSTM/GRU를 학습하거나 성능을 주장하지 않았다.
 
