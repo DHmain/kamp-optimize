@@ -2,6 +2,9 @@
 
 ## 2026-09-29
 
+- 실험 지도 계획을 `phase/phase1.md`부터 `phase/phase6.md`까지 작성했다. 단계는 데이터 계약 재검증, S0/S1 가용성 승인, walk-forward 계약, 모델 실행, 피크·누수 평가, 재현성 보고 순서다.
+- 이 계획은 아직 모델 실행 결과가 아니라 실행 게이트다. ERP 생산계획 확정 시각과 기상 예보 발행 시각은 계속 `검증 필요`이며, S1·S2 배포 주장은 보류한다.
+
 - Codex 협업을 위한 프로젝트 기본 구조를 초기화했다.
 - `ML_EXPERIMENT_AGENT_ARCHITECTURE.md`의 스킬 설계에 따라 `data-audit`, `temporal-leakage-review`, `walk-forward-evaluation`, `experiment-reporting`을 `.agents/skills/`에 추가했다.
 - 각 스킬은 각각 데이터 감사, 시간 가용성 및 누수 판정, 시간순 fold 평가, 재현성 보고 역할을 지원한다.
